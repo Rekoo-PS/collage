@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مربّع | كولاج الصور</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/" aria-label="مربّع الرئيسية"><span class="brand-icon">▦</span><strong>مربّع</strong><span>مساحة ترتيب الصور</span></a><span class="local">● صورك تبقى على جهازك</span></header>
+<main>
+<aside>
+<section><h1>من صور كثيرة،<br>لوحة واحدة.</h1><p class="muted">حدّد المقاس، أضف صورك، واضبط كل لقطة.</p></section>
+<section class="settings"><h2>مقاس اللوحة <small>سم</small></h2><div class="pair"><label>العرض<input id="width" type="number" value="50" min="1" max="300" step="0.1"></label><label>الارتفاع<input id="height" type="number" value="70" min="1" max="300" step="0.1"></label></div><button id="swap" class="text-button">⇄ تبديل الاتجاه</button>
+<label class="spaced">نمط ترتيب الصور<select id="layoutMode"><option value="grid">Grid — مربعات متساوية</option><option value="masonry">Masonry — أعمدة بارتفاعات متنوعة</option><option value="mosaic">Mosaic — خانات بأحجام متنوعة</option></select></label><label class="spaced">أقل ضلع للصورة <span class="muted">سم</span><input id="min" type="number" value="5" min="0.1" step="0.1"></label>
+<label>طريقة تحديد الحجم<select id="sizeMode"><option value="auto">تلقائي — أكبر حجم مع احترام الحد الأدنى</option><option value="exact">حجم محدد — استخدم قيمة الضلع كما هي</option></select></label><p id="sizeHint" class="hint" aria-live="polite"></p>
+<div class="pair"><label>هامش الأطراف (سم)<input id="margin" type="number" value="1" min="0" step="0.1"></label><label>بين الصور (سم)<input id="gap" type="number" value="0.3" min="0" step="0.1"></label></div>
+<div class="pair spaced"><label>لون الخلفية<input id="background" type="color" value="#ffffff"></label><label>دقة الطباعة<select id="dpi"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="400">400 DPI</option></select></label></div></section>
+<section><h2>الملف النهائي</h2><p id="resolution" class="muted"></p><button id="export" class="primary" disabled>تصدير JPG للطباعة <span>↓</span></button><p class="hint">بالمقاس المحدد ودقة الطباعة المختارة.</p><div class="pair"><button id="save" disabled>حفظ المشروع</button><button id="load">فتح مشروع</button></div><input id="projectInput" type="file" accept=".json" hidden></section>
+</aside>
+<div class="studio">
+<div class="toolbar"><div><h2>لوحة العمل</h2><p id="summary">بانتظار أول صورة</p></div><div class="actions"><button id="shuffle" disabled>خلط الترتيب</button><button id="add" class="primary">＋ إضافة صور</button><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp" multiple hidden></div></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div class="view-controls" role="group" aria-label="تكبير معاينة اللوحة"><span>تكبير المعاينة</span><button id="viewZoomOut" aria-label="تصغير المعاينة">−</button><output id="viewZoomValue" aria-live="polite">100%</output><button id="viewZoomIn" aria-label="تكبير المعاينة">+</button><input id="viewZoom" aria-label="نسبة تكبير المعاينة" type="range" min="25" max="400" step="5" value="100"><button id="viewFit">ملاءمة للشاشة</button><button id="viewHand" aria-pressed="false">✋ تحريك اللوحة</button><small>العجلة للتكبير · اسحب الخلفية للتحريك أو اضغط Space واسحب فوق الصور</small></div>
+<div id="workspace" class="workspace" tabindex="0" aria-label="معاينة اللوحة، عجلة الماوس للتكبير واسحب الخلفية للتحريك"><div id="paperStage"><div id="paper" class="paper"><div id="empty"><span class="empty-mark">▦</span><h2>اسحب صورك إلى هنا</h2><p>40 صورة أو أكثر، دفعة واحدة</p><button id="choose">اختيار الصور من الجهاز</button><small>JPG · PNG · WebP · AVIF · BMP</small></div><div id="tiles"></div></div></div></div>
+<div class="paper-footer"><span id="paperSize">50 × 70 سم</span><span>اسحب لترتيب الصور مع الإزاحة، واضغط لتعديل القص</span></div>
+<section class="library"><div class="library-head"><h2>الصور <span id="count">0</span></h2><button id="clear" class="text-button" disabled>إزالة الكل</button></div><p class="hint">اسحب صورة فوق أخرى على اللوحة أو في الشريط لإدراجها في مكانها وإزاحة الصور بينهما مع الحفاظ على القص. يمكنك أيضًا استخدام Alt مع السهم الأيمن أو الأيسر.</p><div id="thumbnails"></div></section>
+</div>
+</main>
+<dialog id="editor"><form method="dialog"><div class="dialog-head"><div><h2>اضبط اللقطة</h2><p id="photoName"></p></div><button aria-label="إغلاق" value="close">✕</button></div></form><div class="crop-area"><canvas id="cropCanvas" width="600" height="600" aria-label="اسحب لتعديل مكان القص"></canvas><div class="crop-grid"></div></div><p class="hint">اسحب الصورة داخل الإطار لتغيير مكان القص.</p><label>التكبير<input id="zoom" type="range" min="1" max="4" value="1" step="0.01"></label><div class="pair"><label>الموضع الأفقي<input id="cropX" type="range" min="0" max="1" step="0.001"></label><label>الموضع العمودي<input id="cropY" type="range" min="0" max="1" step="0.001"></label></div><div class="editor-actions"><button id="previous">الصورة السابقة</button><button id="next">الصورة التالية</button><button id="reset">توسيط القص</button><button id="deletePhoto" class="danger">حذف الصورة</button><button id="done" class="primary">تم</button></div></dialog>
+<div id="busy" hidden role="status"><div><span class="spinner"></span><p id="busyText">جارٍ العمل…</p></div></div>
+<script src="/layout.js"></script><script src="/app.js"></script>
+</body></html>
+
