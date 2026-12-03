@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مربّع | كولاج الصور</title><link rel="stylesheet" href="/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مربّع | كولاج الصور</title><link rel="stylesheet" href="./style.css"></head>
 <body>
-<header><a class="brand" href="/" aria-label="مربّع الرئيسية"><span class="brand-icon">▦</span><strong>مربّع</strong><span>مساحة ترتيب الصور</span></a><span class="local">● صورك تبقى على جهازك</span></header>
+<header><a class="brand" href="./" aria-label="مربّع الرئيسية"><span class="brand-icon">▦</span><strong>مربّع</strong><span>مساحة ترتيب الصور</span></a><span class="local">● صورك تبقى على جهازك</span></header>
 <main>
 <aside>
 <section><h1>من صور كثيرة،<br>لوحة واحدة.</h1><p class="muted">حدّد المقاس، أضف صورك، واضبط كل لقطة.</p></section>
@@ -24,6 +24,5 @@
 </main>
 <dialog id="editor"><form method="dialog"><div class="dialog-head"><div><h2>اضبط اللقطة</h2><p id="photoName"></p></div><button aria-label="إغلاق" value="close">✕</button></div></form><div class="crop-area"><canvas id="cropCanvas" width="600" height="600" aria-label="اسحب لتعديل مكان القص"></canvas><div class="crop-grid"></div></div><p class="hint">اسحب الصورة داخل الإطار لتغيير مكان القص.</p><label>التكبير<input id="zoom" type="range" min="1" max="4" value="1" step="0.01"></label><div class="pair"><label>الموضع الأفقي<input id="cropX" type="range" min="0" max="1" step="0.001"></label><label>الموضع العمودي<input id="cropY" type="range" min="0" max="1" step="0.001"></label></div><div class="editor-actions"><button id="previous">الصورة السابقة</button><button id="next">الصورة التالية</button><button id="reset">توسيط القص</button><button id="deletePhoto" class="danger">حذف الصورة</button><button id="done" class="primary">تم</button></div></dialog>
 <div id="busy" hidden role="status"><div><span class="spinner"></span><p id="busyText">جارٍ العمل…</p></div></div>
-<script src="/layout.js"></script><script src="/app.js"></script>
+<script src="./layout.js"></script><script src="./app.js"></script>
 </body></html>
-

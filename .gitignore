@@ -1,3 +1,4 @@
 server.log
 server-error.log
 tests/fixtures/
+_site/
